@@ -8,8 +8,8 @@ This is Revanza Raytama's personal portfolio site. It is an Astro app with Tailw
 
 Primary stack:
 
-- Astro 4 hybrid output: prerendered pages plus `/api/chat` on `@astrojs/vercel/serverless`
-- Tailwind CSS with `darkMode: "class"`
+- Astro 7 static output: prerendered pages plus `/api/chat` (`prerender = false`) on `@astrojs/vercel`
+- Tailwind CSS 3 with `darkMode: "class"`, run as a PostCSS plugin (`postcss.config.mjs`)
 - TypeScript config based on `astro/tsconfigs/strict`
 - Sanity client and schemas for CMS-backed content
 - Biome for linting and import organization
@@ -34,7 +34,7 @@ Primary stack:
 
 ## Local Setup
 
-Use Node 20. The repo has `.node-version` set to `v20` and is configured for npm.
+Use Node 22, version 22.23.4 or newer (Astro 7 refuses to run on older releases). The repo has `.node-version` set to `v22`, `engines.node` set to `22.x`, and is configured for npm.
 
 Install dependencies with:
 
@@ -55,7 +55,7 @@ Sanity variables:
 
 Optional variables include `FORMSPREE_ENDPOINT`, `SITE_URL`, `FEED_URL`, `BLOG_URL`, `ENABLE_HTML_INJECT`, `HEADER_INJECT`, and `FOOTER_INJECT`.
 
-Assistant variables (server-side only, never exposed to the browser): `GROQ_API_KEY` enables `/api/chat`; `GROQ_MODEL` and `GROQ_FALLBACK_MODEL` pick the Groq models; `PUBLIC_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` optionally enable Cloudflare Turnstile.
+Assistant variables (server-side only, never exposed to the browser; `/api/chat` reads them at request time through `astro:env/server`, declared in `astro.config.mjs`): `GROQ_API_KEY` enables `/api/chat`; `GROQ_MODEL` and `GROQ_FALLBACK_MODEL` pick the Groq models; `PUBLIC_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` optionally enable Cloudflare Turnstile.
 
 Do not commit real `.env`, `.env.local`, secrets, tokens, or production credentials.
 
@@ -78,7 +78,7 @@ Use the narrowest useful validation for the change:
 - `npm run test:integration` runs repository regression tests, including the assistant retrieval checks (no network).
 - `npm run test:assistant` runs the assistant eval (`tests/assistant/cases.json`) against a running site; it calls Groq and needs `GROQ_API_KEY`.
 - `npm run test` currently aliases integration tests.
-- `npm run build` runs `astro check`, `astro build`, and `scripts/patch-vercel-runtime.mjs`, which sets the Vercel function runtime to Node 22 (the Astro 4 adapter can only emit Node 18 or 20).
+- `npm run build` runs `astro check` and `astro build`. The Vercel adapter emits the `nodejs22.x` function runtime because the build runs on Node 22.
 - `npm run build:memory` runs the production build with increased Node memory.
 - `npm run test:monitoring` runs Playwright checks against `https://revanza.vercel.app`.
 

@@ -11,18 +11,18 @@ This is Revanza Raytama's personal portfolio website, built from scratch using A
 
 ## 🚀 Tech Stack
 
-- [Astro](https://astro.build/) v4.8.2 - Static Site Generator
-- [Tailwind CSS](https://tailwindcss.com/) v3.4.3 - CSS Framework
+- [Astro](https://astro.build/) v7.5 - Static Site Generator
+- [Tailwind CSS](https://tailwindcss.com/) v3.4.19 - CSS Framework
 - [TypeScript](https://www.typescriptlang.org/) v5.4.5 - Type Safety
 - [Biome](https://biomejs.dev/) v1.7.3 - Code Formatter and Linter
 - [@tailwindcss/typography](https://tailwindcss.com/docs/typography-plugin) v0.5.13 - Typography Plugin
-- [Sanity CMS](https://www.sanity.io/) v3.88.3 - Headless Content Management System
+- [Sanity CMS](https://www.sanity.io/) v7.0 - Headless Content Management System
 - [RSS](https://www.rssboard.org/rss-specification) v1.2.2 - RSS Feed Generation
 
 ## 📋 Prerequisites
 
 - Docker Desktop (for local development)
-- Node.js v20 or higher (optional, for local tooling and Sanity Studio)
+- Node.js v22.23.4 or higher in the 22.x line (optional, for local tooling and Sanity Studio; Astro 7 requires it)
 - npm v10 or higher
 
 ## 🛠️ Installation
@@ -70,7 +70,7 @@ Sanity Studio will be available at `http://localhost:3333`
 
 - `npm run dev` - Start development server
 - `npm start` - Alias for dev server
-- `npm run build` - Build for production (then patches the Vercel function runtime to Node 22, see `scripts/patch-vercel-runtime.mjs`)
+- `npm run build` - Build for production (`astro check` + `astro build`)
 - `npm run build:memory` - Build with increased Node memory (used by Vercel)
 - `npm run preview` - Preview production build
 - `npm run check` - Run Biome lint checks (non-mutating)

@@ -1,4 +1,5 @@
 import type { APIRoute } from "astro";
+import { GROQ_API_KEY, GROQ_FALLBACK_MODEL, GROQ_MODEL, TURNSTILE_SECRET_KEY } from "astro:env/server";
 import about from "../../collections/about.json";
 import assistant from "../../collections/assistant.json";
 import experiences from "../../collections/experiences.json";
@@ -11,8 +12,8 @@ import { buildIndex, search } from "../../lib/assistant/retrieve.js";
 export const prerender = false;
 
 const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
-const PRIMARY_MODEL = import.meta.env.GROQ_MODEL ?? "openai/gpt-oss-120b";
-const FALLBACK_MODEL = import.meta.env.GROQ_FALLBACK_MODEL ?? "openai/gpt-oss-20b";
+const PRIMARY_MODEL = GROQ_MODEL ?? "openai/gpt-oss-120b";
+const FALLBACK_MODEL = GROQ_FALLBACK_MODEL ?? "openai/gpt-oss-20b";
 const MAX_TURNS = 6; // messages kept from the conversation (user + assistant)
 const MAX_MESSAGE_CHARS = 500;
 const MAX_OUTPUT_TOKENS = 320;
@@ -56,7 +57,7 @@ const validate = (payload: unknown): ChatMessage[] | null => {
 };
 
 const verifyTurnstile = async (token: unknown, ip: string) => {
-	const secret = import.meta.env.TURNSTILE_SECRET_KEY;
+	const secret = TURNSTILE_SECRET_KEY;
 	if (!secret) return true; // not configured: skip
 	if (typeof token !== "string" || !token) return false;
 	const body = new URLSearchParams({ secret, response: token, remoteip: ip });
@@ -76,7 +77,7 @@ const callGroq = async (model: string, messages: object[], signal: AbortSignal) 
 	if (model.startsWith("openai/gpt-oss")) body.reasoning_effort = "low";
 	return fetch(GROQ_URL, {
 		method: "POST",
-		headers: { "content-type": "application/json", authorization: `Bearer ${import.meta.env.GROQ_API_KEY}` },
+		headers: { "content-type": "application/json", authorization: `Bearer ${GROQ_API_KEY}` },
 		body: JSON.stringify(body),
 		signal,
 	});
@@ -110,7 +111,7 @@ const textStream = (upstream: ReadableStream<Uint8Array>) => {
 };
 
 export const POST: APIRoute = async ({ request, clientAddress }) => {
-	if (!import.meta.env.GROQ_API_KEY) return json(503, { error: "The assistant is not configured." });
+	if (!GROQ_API_KEY) return json(503, { error: "The assistant is not configured." });
 	const ip = request.headers.get("x-forwarded-for")?.split(",")[0].trim() || clientAddress || "unknown";
 	if (limited(ip)) return json(429, { error: "Too many questions in a minute. Please wait a moment." });
 

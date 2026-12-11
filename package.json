@@ -5,14 +5,14 @@
 	"scripts": {
 		"dev": "astro dev",
 		"start": "astro dev",
-		"build": "astro check && astro build && node scripts/patch-vercel-runtime.mjs",
+		"build": "astro check && astro build",
 		"build:memory": "cross-env NODE_OPTIONS=--max-old-space-size=4096 npm run build",
 		"preview": "astro preview",
 		"astro": "astro",
 		"check": "biome lint .",
 		"check:fix": "biome check --write .",
 		"test": "npm run test:integration",
-		"test:integration": "node --test tests/integration/",
+		"test:integration": "node --test \"tests/integration/*.test.js\"",
 		"test:assistant": "node tests/assistant/eval.mjs",
 		"test:monitoring": "playwright test tests/monitoring/client-errors.spec.js --reporter=line",
 		"docker:dev": "docker compose up --build",
@@ -23,27 +23,43 @@
 		"sanity:build": "sanity build"
 	},
 	"devDependencies": {
-		"@astrojs/check": "^0.6.0",
-		"@astrojs/tailwind": "^5.1.0",
+		"@astrojs/check": "^0.9.12",
 		"@biomejs/biome": "1.7.3",
 		"@playwright/test": "^1.58.2",
-		"@sanity/cli": "^3.88.3",
+		"@sanity/cli": "^8.41.0",
 		"@tailwindcss/typography": "^0.5.13",
 		"@types/rss": "^0.0.32",
-		"astro": "^4.8.2",
+		"astro": "^7.5.0",
+		"autoprefixer": "^10.4.21",
 		"cross-env": "^7.0.3",
-		"sanity": "^3.88.3",
-		"tailwindcss": "^3.4.3",
-		"terser": "^5.41.0",
-		"typescript": "^5.4.5",
-		"vercel": "^44.6.3"
+		"sanity": "^7.0.0",
+		"styled-components": "^6.7.0",
+		"tailwindcss": "^3.4.19",
+		"terser": "^5.51.3",
+		"typescript": "^5.4.5"
 	},
 	"packageManager": "npm@11.3.0",
 	"dependencies": {
-		"@astrojs/vercel": "^7.8.2",
+		"@astrojs/vercel": "^12.0.1",
 		"@portabletext/to-html": "^2.0.14",
 		"@sanity/client": "^7.2.1",
 		"@sanity/image-url": "^1.1.0",
 		"rss": "^1.2.2"
+	},
+	"engines": {
+		"node": "22.x"
+	},
+	"overrides": {
+		"@tailwindcss/typography": {
+			"postcss-selector-parser": "^6.1.6"
+		},
+		"ajv@^8": "^8.20.0",
+		"js-yaml@^3": "^3.15.3",
+		"js-yaml@^4": "^4.3.3",
+		"path-to-regexp@^6": "^6.3.0",
+		"path-to-regexp@^8": "^8.4.2",
+		"smol-toml@^1": "^1.9.1",
+		"tar@^7": "^7.5.24",
+		"zod@^4": "^4.6.7"
 	}
 }

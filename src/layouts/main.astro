@@ -1,5 +1,5 @@
 ---
-import { ViewTransitions } from "astro:transitions";
+import { ClientRouter } from "astro:transitions";
 import Assistant from "../components/assistant.astro";
 import Footer from "../components/footer.astro";
 import Header from "../components/header.astro";
@@ -83,7 +83,7 @@ const footerInject = allowHtmlInject ? import.meta.env.FOOTER_INJECT : "";
     <meta name="theme-color" content="#F6F3EC" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#12110F" media="(prefers-color-scheme: dark)" />
     <!-- Client-side navigation with a cross-fade; main.js re-runs its set-up on astro:page-load -->
-    <ViewTransitions />
+    <ClientRouter />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
