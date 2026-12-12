@@ -50,6 +50,9 @@
 		"node": "22.x"
 	},
 	"overrides": {
+		"@oclif/core": {
+			"minimatch": "^11.0.8"
+		},
 		"@tailwindcss/typography": {
 			"postcss-selector-parser": "^6.1.6"
 		},
@@ -58,7 +61,13 @@
 		"js-yaml@^4": "^4.3.3",
 		"path-to-regexp@^6": "^6.3.0",
 		"path-to-regexp@^8": "^8.4.2",
+		"skills": {
+			"tar": "^8.0.2"
+		},
 		"smol-toml@^1": "^1.9.1",
+		"svgo": {
+			"css-what": "^8.1.0"
+		},
 		"tar@^7": "^7.5.24",
 		"zod@^4": "^4.6.7"
 	}
